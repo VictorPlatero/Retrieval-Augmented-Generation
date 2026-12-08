@@ -2,7 +2,6 @@ services:
   - type: web
     name: trailhead-ayuda-inteligente
     runtime: static
-    branch: main
     buildCommand: node --test
     staticPublishPath: ./site
     autoDeployTrigger: commit

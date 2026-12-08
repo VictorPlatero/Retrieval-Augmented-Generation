@@ -17,9 +17,9 @@ Abre <http://localhost:8000>. La primera pregunta pertinente descarga el modelo 
 
 1. Sube este repositorio a GitHub y abre el [panel de Render](https://dashboard.render.com/).
 2. Selecciona **New → Blueprint**, conecta el repositorio y elige la rama `main`.
-3. Render detectará `render.yaml`, ejecutará las pruebas con `node --test` y publicará la carpeta `site` como sitio estático.
+3. Render detectará `render.yaml`, ejecutará las pruebas con `node --test` y publicará la carpeta `site` como sitio estático. Al crear el Blueprint, selecciona `main` como rama del repositorio.
 
-También puedes crear un sitio estático manualmente con `site` como **Publish Directory** y `node --test` como **Build Command**. No hacen falta variables de entorno ni secretos. Los cambios en la rama configurada se publican automáticamente.
+También puedes crear un sitio estático manualmente con `site` como **Publish Directory** y `node --test` como **Build Command**. No hacen falta variables de entorno ni secretos. Al crear el servicio, Render asigna el dominio público `*.onrender.com`; los cambios en la rama configurada se publican automáticamente. Si el dominio devuelve `Not Found`, verifica en el panel que el servicio terminó el despliegue y que **Publish Directory** sea `site`.
 
 ## Estructura
 
