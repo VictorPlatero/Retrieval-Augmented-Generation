@@ -39,7 +39,7 @@ form.onsubmit = event => {
   button.disabled = true;
   try {
     if (!worker) {
-      worker = new Worker(new URL('./worker.mjs', import.meta.url), {type:'module'});
+      worker = new Worker(new URL('./worker.mjs?v=2', import.meta.url), {type:'module'});
       worker.onerror = event => {
         console.error('Model worker failed:', event.message);
         worker.terminate();
