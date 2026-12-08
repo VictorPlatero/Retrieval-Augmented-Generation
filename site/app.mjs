@@ -40,9 +40,17 @@ form.onsubmit = event => {
   try {
     if (!worker) {
       worker = new Worker(new URL('./worker.mjs', import.meta.url), {type:'module'});
-      worker.onerror = () => { worker.terminate(); worker = undefined; unavailable(); };
-      worker.onmessage = ({data}) => typeof data.answer === 'string' && data.answer.trim()
-        ? finish('Generated answer', data.answer.trim()) : unavailable();
+      worker.onerror = event => {
+        console.error('Model worker failed:', event.message);
+        worker.terminate();
+        worker = undefined;
+        unavailable();
+      };
+      worker.onmessage = ({data}) => {
+        if (data.error) console.error('Model inference failed:', data.error);
+        if (typeof data.answer === 'string' && data.answer.trim()) finish('Generated answer', data.answer.trim());
+        else unavailable();
+      };
     }
     worker.postMessage(messages(question,sources));
   } catch {

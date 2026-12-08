@@ -1,5 +1,7 @@
-import {env,pipeline} from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+import {env,pipeline} from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js';
 env.allowLocalModels = false;
+// The static host does not enable cross-origin isolation.
+env.backends.onnx.wasm.numThreads = 1;
 let model;
 self.onmessage = async ({data}) => {
   try {
