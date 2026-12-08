@@ -18,7 +18,7 @@ export function index(docs) {
 export function messages(question, sources) {
   const excerpts = sources.map(d => '[' + d.id + '] ' + d.title + ': ' + d.text).join('\n');
   return [
-    {role:'system',content:'Answer in at most three English sentences using only the excerpts. If they do not answer the question, say you could not find the answer in the handbook.'},
-    {role:'user',content:'Excerpts:\n' + excerpts + '\nQuestion: ' + question},
+    {role:'system',content:'Responde en español con un máximo de tres oraciones y usa únicamente los fragmentos proporcionados. Si no contienen la respuesta, di que no la encontraste en la guía. No inventes políticas, fechas ni datos.'},
+    {role:'user',content:'Fragmentos de la guía:\n' + excerpts + '\nPregunta: ' + question},
   ];
 }

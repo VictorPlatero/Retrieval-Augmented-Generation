@@ -1,8 +1,48 @@
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Trailhead Handbook</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=2"></script></head>
-<body><main>
-<header><p class="brand">TRAILHEAD / SUPPORT</p><h1>Ask the handbook</h1><p>Find answers about orders, refunds, shipping and backpack care from a fictional store handbook.</p></header>
-<section><h2>Your question</h2><form><label for="question">What would you like to know?</label><input id="question" maxlength="300" required placeholder="What does the warranty cover?"><button>Ask</button></form><button type="button" id="example">Try a refund question</button></section>
-<section><h2>Answer</h2><p id="status" role="status"></p><p id="answer"></p><h3>Retrieved passages</h3><ol></ol></section>
-</main></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="description" content="Consulta la guía de Trailhead y encuentra respuestas sobre pedidos, envíos, devoluciones y cuidado de mochilas.">
+  <title>Trailhead — Ayuda inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs?v=3"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#inicio" aria-label="Trailhead, inicio"><span class="logo-mark" aria-hidden="true">T</span><span>trailhead<span class="wordmark-period">.</span></span></a>
+      <span class="topbar-note"><span class="live-dot"></span> Centro de ayuda inteligente</span>
+    </header>
+    <main id="inicio">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> HECHO PARA SEGUIR TU CAMINO</p>
+        <h1 id="hero-title">Tu próxima respuesta<br>está <span>aquí.</span></h1>
+        <p class="hero-copy">Pregunta sobre pedidos, envíos o equipo. Buscamos en nuestra guía y te mostramos la información que respalda cada respuesta.</p>
+      </section>
+
+      <section class="search-card" aria-labelledby="question-heading">
+        <div class="card-heading"><span class="step-number">01</span><div><p class="card-kicker">EMPECEMOS POR AQUÍ</p><h2 id="question-heading">¿Qué necesitas saber?</h2></div></div>
+        <form>
+          <label for="question">Escribe tu pregunta</label>
+          <div class="input-row"><input id="question" maxlength="300" required autocomplete="off" placeholder="Ej.: ¿Cuánto tarda un reembolso?"><button aria-label="Buscar respuesta"><span>Consultar</span><span aria-hidden="true">↗</span></button></div>
+        </form>
+        <div class="suggestions" aria-label="Preguntas sugeridas"><span class="suggestion-label">PRUEBA CON</span><button type="button" class="chip" data-question="¿Cuánto tarda un reembolso?">↳ Reembolsos</button><button type="button" class="chip" data-question="¿Qué cubre la garantía?">↳ Garantía</button><button type="button" class="chip" data-question="¿Cómo limpio mi mochila?">↳ Cuidado</button></div>
+      </section>
+
+      <section class="answer-card" aria-labelledby="answer-heading" aria-live="polite">
+        <div class="answer-top"><div class="card-heading"><span class="step-number">02</span><div><p class="card-kicker">TU GUÍA, A TU LADO</p><h2 id="answer-heading">La respuesta</h2></div></div><span class="ai-badge"><span>✳</span> ASISTENTE TRAILHEAD</span></div>
+        <p id="status" class="status"><span class="status-mark">↳</span> Tu respuesta aparecerá aquí.</p>
+        <p id="answer" class="answer-text"></p>
+        <div class="sources-wrap"><div class="sources-heading"><h3>Información consultada</h3><span class="source-count"></span></div><ol></ol></div>
+      </section>
+      <p class="privacy-note"><span aria-hidden="true">✳</span> Las respuestas se generan en tu navegador con fragmentos de nuestra guía.</p>
+    </main>
+    <footer><a class="wordmark footer-mark" href="#inicio"><span class="logo-mark" aria-hidden="true">T</span><span>trailhead<span class="wordmark-period">.</span></span></a><span>Encuentra tu camino. <span class="footer-year">© 2026 Trailhead</span></span></footer>
+  </div>
+</body>
+</html>

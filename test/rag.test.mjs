@@ -14,6 +14,6 @@ test('unrelated and empty queries produce no excerpts',()=>{
 test('the prompt contains the supplied evidence and question',()=>{
  const prompt = messages('Warranty?', search('warranty'));
  assert.match(prompt[1].content,/\[H3\]/);
- assert.match(prompt[1].content,/Question: Warranty\?/);
+ assert.match(prompt[1].content,/Pregunta: Warranty\?/);
  assert.doesNotMatch(prompt[1].content,/\[H1\]/);
 });

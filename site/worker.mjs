@@ -5,7 +5,7 @@ env.backends.onnx.wasm.numThreads = 1;
 let model;
 self.onmessage = async ({data}) => {
   try {
-    model ??= pipeline('text-generation','onnx-community/Qwen2.5-Coder-0.5B-Instruct',{device:'wasm',dtype:'q4'});
+    model ??= pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{device:'wasm',dtype:'q4'});
     const generate = await model;
     const [result] = await generate(data,{max_new_tokens:90,do_sample:false,return_full_text:false});
     const output = result.generated_text;
